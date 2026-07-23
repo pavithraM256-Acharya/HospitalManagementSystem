@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Details</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; min-height: 100vh; position: relative; overflow-x: hidden; }
+        .bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); background-size: 400% 400%; animation: gradientShift 10s ease infinite; z-index: 0; }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .navbar { position: relative; z-index: 10; background: rgba(255,255,255,0.06); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: white; font-size: 20px; font-weight: 600; }
+        .navbar a { color: rgba(255,255,255,0.8); text-decoration: none; margin-left: 20px; font-size: 14px; }
+        .navbar a:hover { color: white; }
+        .container { position: relative; z-index: 2; padding: 40px; max-width: 850px; margin: 0 auto; }
+        .back { display: inline-block; margin-bottom: 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; }
+        .back:hover { color: white; }
+        .card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; overflow: hidden; margin-bottom: 24px; }
+        .card-header { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 18px 24px; font-size: 15px; font-weight: 600; }
+        .card-body { padding: 24px; }
+        .patient-header { text-align: center; padding: 24px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .avatar { width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 16px; box-shadow: 0 4px 20px rgba(118,75,162,0.4); }
+        .patient-header h3 { color: white; font-size: 20px; margin-bottom: 4px; }
+        .patient-header p  { color: rgba(255,255,255,0.5); font-size: 13px; }
+        .info-row { display: flex; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .info-row:last-child { border-bottom: none; }
+        .label { width: 180px; color: rgba(255,255,255,0.45); font-size: 13px; flex-shrink: 0; }
+        .value { color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 500; }
+        .badge { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); padding: 3px 12px; border-radius: 20px; font-size: 12px; }
+        .badge.discharge { background: rgba(241,196,15,0.2); color: #f1c40f; border: 1px solid rgba(241,196,15,0.3); }
+        table { width: 100%; border-collapse: collapse; }
+        th { padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        td { padding: 12px 16px; font-size: 13px; color: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.04); }
+        .status-pending  { background: rgba(241,196,15,0.2); color: #f1c40f; border: 1px solid rgba(241,196,15,0.3); padding: 3px 10px; border-radius: 20px; font-size: 11px; }
+        .status-confirmed { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); padding: 3px 10px; border-radius: 20px; font-size: 11px; }
+        .status-cancelled { background: rgba(231,76,60,0.2); color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); padding: 3px 10px; border-radius: 20px; font-size: 11px; }
+        .amount { color: #f39c12; font-weight: 600; }
+        .empty-row { text-align: center; padding: 30px; color: rgba(255,255,255,0.3); font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+
+    <div class="navbar">
+        <h1>🏥 Hospital Management</h1>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="/patients" class="back">← Back to Patients</a>
+
+        <!-- Personal Info using VIEW -->
+        <div class="card">
+            <div class="card-header">🧑‍⚕️ Patient Profile</div>
+            <div class="patient-header">
+                <div class="avatar">🧑‍⚕️</div>
+                <h3>{{ patient[1] }}</h3>
+                <p>Patient ID: #{{ patient[0] }} | {{ patient[10] }}</p>
+            </div>
+            <div class="card-body">
+                <div class="info-row">
+                    <span class="label">Date of Birth</span>
+                    <span class="value">{{ patient[2] }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Gender</span>
+                    <span class="value">{{ patient[3] }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Age</span>
+                    <span class="value">{{ patient[4] }} years</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Disease / Condition</span>
+                    <span class="value">{{ patient[5] }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Phone Number</span>
+                    <span class="value">{{ patient[6] }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Username</span>
+                    <span class="value">{{ patient[7] }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Hospital</span>
+                    <span class="value">{{ patient[10] }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Hospital Address</span>
+                    <span class="value">{{ patient[11] }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Discharge Info using VIEW -->
+        <div class="card">
+            <div class="card-header">🚪 Discharge Information</div>
+            <div class="card-body">
+                <div class="info-row">
+                    <span class="label">Discharge Time</span>
+                    <span class="value">
+                        {% if patient[8] %}
+                            <span class="badge discharge">{{ patient[8] }}</span>
+                        {% else %}
+                            <span style="color:rgba(255,255,255,0.3);">Not yet discharged</span>
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Discharge Status</span>
+                    <span class="value">
+                        {% if patient[9] == 'Discharged' %}
+                            <span class="badge">✅ {{ patient[9] }}</span>
+                        {% else %}
+                            <span style="color:rgba(255,255,255,0.3);">Not discharged yet</span>
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appointment History -->
+        <div class="card">
+            <div class="card-header">📅 Appointment History</div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if appts %}
+                            {% for a in appts %}
+                            <tr>
+                                <td>{{ a[0] }}</td>
+                                <td>{{ a[1] }}</td>
+                                <td>{{ a[2] }}</td>
+                                <td>{{ a[3] }}</td>
+                                <td>
+                                    {% if a[4] == 'Pending' %}
+                                        <span class="status-pending">⏳ Pending</span>
+                                    {% elif a[4] == 'Confirmed' %}
+                                        <span class="status-confirmed">✅ Confirmed</span>
+                                    {% else %}
+                                        <span class="status-cancelled">❌ Cancelled</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr><td colspan="5" class="empty-row">No appointments found</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Billing History -->
+        <div class="card">
+            <div class="card-header">💰 Billing History</div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Amount</th>
+                            <th>Payment Type</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if bills %}
+                            {% for b in bills %}
+                            <tr>
+                                <td>{{ b[0] }}</td>
+                                <td class="amount">₹{{ b[1] }}</td>
+                                <td>{{ b[2] }}</td>
+                                <td>{{ b[3] }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr><td colspan="4" class="empty-row">No billing records found</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

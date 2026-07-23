@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Views</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; min-height: 100vh; position: relative; overflow-x: hidden; }
+        .bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #0f0c29; background-image: radial-gradient(circle at 20% 20%, rgba(118,75,162,0.3) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(102,126,234,0.3) 0%, transparent 50%); z-index: 0; }
+        .navbar { position: relative; z-index: 10; background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: white; font-size: 20px; font-weight: 600; }
+        .navbar a { color: rgba(255,255,255,0.8); text-decoration: none; margin-left: 20px; font-size: 14px; }
+        .navbar a:hover { color: white; }
+        .container { position: relative; z-index: 2; padding: 40px; }
+        .back { display: inline-block; margin-bottom: 20px; color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; }
+        .back:hover { color: white; }
+        .top-bar { margin-bottom: 24px; }
+        .top-bar h2 { color: white; font-size: 22px; font-weight: 600; }
+        .top-bar p  { color: rgba(255,255,255,0.5); font-size: 13px; margin-top: 4px; }
+
+        /* Info box */
+        .info-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.8; }
+        .info-box strong { color: #a78bfa; }
+
+        /* View cards */
+        .view-cards { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+        .view-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 20px; flex: 1; min-width: 200px; cursor: pointer; transition: transform 0.2s, background 0.2s; text-decoration: none; display: block; }
+        .view-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.14); }
+        .view-card.active { border-color: #a78bfa; background: rgba(167,139,250,0.15); }
+        .view-card .icon { font-size: 28px; margin-bottom: 10px; display: block; }
+        .view-card h3 { color: white; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .view-card p  { color: rgba(255,255,255,0.5); font-size: 12px; }
+        .view-card .badge { display: inline-block; background: rgba(167,139,250,0.2); color: #a78bfa; border: 1px solid rgba(167,139,250,0.3); padding: 2px 10px; border-radius: 20px; font-size: 11px; margin-top: 8px; }
+
+        /* Table */
+        .table-wrapper { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; overflow: hidden; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 500px; }
+        thead { background: rgba(118,75,162,0.4); }
+        th { padding: 14px 16px; text-align: left; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.9); text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 12px 16px; font-size: 13px; color: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.05); color: white; }
+        .discharged { background: rgba(46,204,113,0.2); color: #2ecc71; border: 1px solid rgba(46,204,113,0.3); padding: 3px 10px; border-radius: 20px; font-size: 11px; }
+        .active-badge { background: rgba(241,196,15,0.2); color: #f1c40f; border: 1px solid rgba(241,196,15,0.3); padding: 3px 10px; border-radius: 20px; font-size: 11px; }
+        .empty { text-align: center; padding: 50px; color: rgba(255,255,255,0.4); font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+
+    <div class="navbar">
+        <h1>🏥 Hospital Management</h1>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+        <div class="top-bar">
+            <h2>👁️ Patient Views</h2>
+            <p>MySQL DATABASE VIEWS — secure, simplified patient data summaries</p>
+        </div>
+
+        <div class="info-box">
+            📌 A <strong>VIEW</strong> is a virtual table created from a SQL query.
+            It shows only <strong>selected columns</strong> from the original table —
+            hiding sensitive data like passwords. Views are used for
+            <strong>security, simplicity and reusability</strong>.
+            Below are 4 different views showing different combinations of patient data.
+        </div>
+
+        <!-- View selector cards -->
+        <div class="view-cards">
+            <a href="/patient_info_view" class="view-card active">
+                <span class="icon">👁️</span>
+                <h3>Full Info View</h3>
+                <p>Complete patient details with hospital info</p>
+                <span class="badge">patient_info_view</span>
+            </a>
+            <a href="/patient_disease_view" class="view-card">
+                <span class="icon">🏥</span>
+                <h3>Disease View</h3>
+                <p>Patient name and disease only</p>
+                <span class="badge">patient_disease_view</span>
+            </a>
+            <a href="/patient_contact_view" class="view-card">
+                <span class="icon">📞</span>
+                <h3>Contact View</h3>
+                <p>Patient name and contact details</p>
+                <span class="badge">patient_contact_view</span>
+            </a>
+            <a href="/patient_discharge_view" class="view-card">
+                <span class="icon">🚪</span>
+                <h3>Discharge View</h3>
+                <p>Patient discharge status and time</p>
+                <span class="badge">patient_discharge_view</span>
+            </a>
+        </div>
+
+        <!-- Full Info View Table -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>DOB</th>
+                        <th>Gender</th>
+                        <th>Age</th>
+                        <th>Disease</th>
+                        <th>Phone</th>
+                        <th>Username</th>
+                        <th>Discharge Time</th>
+                        <th>Status</th>
+                        <th>Hospital</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if view_data %}
+                        {% for v in view_data %}
+                        <tr>
+                            <td>{{ v[0] }}</td>
+                            <td>{{ v[1] }}</td>
+                            <td>{{ v[2] }}</td>
+                            <td>{{ v[3] }}</td>
+                            <td>{{ v[4] }}</td>
+                            <td>{{ v[5] }}</td>
+                            <td>{{ v[6] }}</td>
+                            <td>{{ v[7] }}</td>
+                            <td>{% if v[8] %}{{ v[8] }}{% else %}<span style="color:rgba(255,255,255,0.3);">—</span>{% endif %}</td>
+                            <td>
+                                {% if v[9] == 'Discharged' %}
+                                    <span class="discharged">✅ Discharged</span>
+                                {% else %}
+                                    <span class="active-badge">⏳ Active</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ v[10] }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="11" class="empty">No patient data found</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

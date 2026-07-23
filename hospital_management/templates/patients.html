@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; min-height: 100vh; position: relative; overflow-x: hidden; }
+        .bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #0f0c29; background-image: radial-gradient(circle at 20% 20%, rgba(118,75,162,0.3) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(102,126,234,0.3) 0%, transparent 50%), radial-gradient(circle at 50% 50%, rgba(15,60,100,0.5) 0%, transparent 70%); z-index: 0; }
+        .pattern { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: hidden; display: grid; grid-template-columns: repeat(10, 1fr); gap: 60px; padding: 30px; opacity: 0.06; animation: scrollPattern 20s linear infinite; }
+        @keyframes scrollPattern { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+        .pattern span { font-size: 30px; display: flex; align-items: center; justify-content: center; }
+        .navbar { position: relative; z-index: 10; background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: white; font-size: 20px; font-weight: 600; }
+        .navbar a { color: rgba(255,255,255,0.8); text-decoration: none; margin-left: 20px; font-size: 14px; }
+        .navbar a:hover { color: white; }
+        .container { position: relative; z-index: 2; padding: 40px; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .top-bar h2 { color: white; font-size: 22px; font-weight: 600; }
+        .top-bar p  { color: rgba(255,255,255,0.5); font-size: 13px; margin-top: 4px; }
+        .btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 12px 24px; border-radius: 12px; text-decoration: none; font-size: 14px; font-weight: 500; box-shadow: 0 4px 15px rgba(118,75,162,0.4); transition: transform 0.2s; }
+        .btn:hover { transform: translateY(-2px); }
+
+        /* Search bar */
+        .search-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .search-bar input::placeholder { color: rgba(255,255,255,0.4); }
+        .search-bar input:focus { border-color: rgba(118,75,162,0.8); }
+        .search-bar button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .search-bar button:hover { opacity: 0.9; }
+        .search-bar a {
+            padding: 12px 20px;
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            font-size: 14px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .search-bar a:hover { background: rgba(255,255,255,0.14); color: white; }
+
+        .search-result {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+        .search-result strong { color: #a78bfa; }
+
+        .table-wrapper { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: rgba(118,75,162,0.4); }
+        th { padding: 16px 20px; text-align: left; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 14px 20px; font-size: 14px; color: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.06); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.05); color: white; }
+        .view-link { color: #a78bfa; text-decoration: none; font-weight: 500; }
+        .view-link:hover { color: #c4b5fd; text-decoration: underline; }
+        .delete-btn { background: rgba(231,76,60,0.15); color: #e74c3c; border: 1px solid rgba(231,76,60,0.3); padding: 5px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 500; transition: background 0.2s; }
+        .delete-btn:hover { background: rgba(231,76,60,0.3); }
+        .highlight { background: rgba(167,139,250,0.3); border-radius: 4px; padding: 1px 4px; color: white; }
+        .empty { text-align: center; padding: 50px; color: rgba(255,255,255,0.4); font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+    <div class="pattern">
+        {% for i in range(100) %}
+        <span>{{ ['🏥','💊','🩺','❤️','🧬','💉','🩻','🧪','⚕️','🫀'][i % 10] }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="navbar">
+        <h1>🏥 Hospital Management</h1>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="top-bar">
+            <div>
+                <h2>🧑‍⚕️ All Patients</h2>
+                <p>Manage and view patient records</p>
+            </div>
+            <a href="/add_patient" class="btn">➕ Add Patient</a>
+        </div>
+
+        <!-- Search Bar -->
+        <form method="GET" action="/patients">
+            <div class="search-bar">
+                <input type="text" name="search"
+                       placeholder="🔍 Search by patient name or disease..."
+                       value="{{ search }}">
+                <button type="submit">Search</button>
+                {% if search %}
+                <a href="/patients">✕ Clear</a>
+                {% endif %}
+            </div>
+        </form>
+
+        <!-- Search result info -->
+        {% if search %}
+        <p class="search-result">
+            Showing results for <strong>"{{ search }}"</strong>
+            — {{ patients|length }} patient(s) found
+        </p>
+        {% endif %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Gender</th>
+                        <th>Age</th>
+                        <th>Disease</th>
+                        <th>Phone</th>
+                        <th>Username</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if patients %}
+                        {% for p in patients %}
+                        <tr>
+                            <td>{{ p[0] }}</td>
+                            <td><a href="/patient_view/{{ p[0] }}" class="view-link">{{ p[2] }}</a></td>
+                            <td>{{ p[4] }}</td>
+                            <td>{{ p[6] }}</td>
+                            <td>{{ p[5] }}</td>
+                            <td>{{ p[7] }}</td>
+                            <td>{{ p[8] }}</td>
+                            <td>
+                                <a href="/delete_patient/{{ p[0] }}"
+                                   onclick="return confirm('Are you sure you want to delete {{ p[2] }}?')"
+                                   class="delete-btn">🗑️ Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="empty">
+                                {% if search %}
+                                    No patients found for "{{ search }}"
+                                {% else %}
+                                    No patients found
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

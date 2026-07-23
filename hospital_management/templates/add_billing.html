@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Billing</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            z-index: 0;
+        }
+
+        .navbar {
+            position: relative;
+            z-index: 10;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 { color: white; font-size: 20px; font-weight: 600; }
+        .navbar a { color: rgba(255,255,255,0.8); text-decoration: none; margin-left: 20px; font-size: 14px; }
+        .navbar a:hover { color: white; }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-box {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 24px;
+            padding: 40px;
+            width: 560px;
+        }
+
+        .form-box h2 { color: white; font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+        .form-box p  { color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 30px; }
+
+        label { display: block; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.7); margin-bottom: 8px; }
+
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus { border-color: rgba(243,156,18,0.6); }
+        select option { background: #1a1a2e; color: white; }
+
+        .row { display: flex; gap: 16px; }
+        .row div { flex: 1; }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(243,156,18,0.4);
+        }
+
+        button:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back:hover { color: white; }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+
+    <div class="navbar">
+        <h1>🏥 Hospital Management</h1>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-box">
+            <h2>💰 Add Billing Record</h2>
+            <p>Generate a new billing entry for an appointment</p>
+            <form method="POST">
+                <label>Select Appointment</label>
+                <select name="appointment_id" required>
+                    <option value="">-- Choose Appointment --</option>
+                    {% for a in appointments %}
+                    <option value="{{ a[0] }}">{{ a[1] }} with {{ a[2] }} on {{ a[3] }}</option>
+                    {% endfor %}
+                </select>
+
+                <div class="row">
+                    <div>
+                        <label>Total Amount (₹)</label>
+                        <input type="number" name="total_amount" placeholder="e.g. 5000" required>
+                    </div>
+                    <div>
+                        <label>Local Amount (₹)</label>
+                        <input type="number" name="local_amount" placeholder="e.g. 500">
+                    </div>
+                </div>
+
+                <label>Payment Type</label>
+                <select name="payment_type">
+                    <option value="Cash">💵 Cash</option>
+                    <option value="Card">💳 Card</option>
+                    <option value="UPI">📱 UPI</option>
+                    <option value="Insurance">🏥 Insurance</option>
+                </select>
+
+                <label>Card Name (if card payment)</label>
+                <input type="text" name="card_name" placeholder="Name on card">
+
+                <div class="row">
+                    <div>
+                        <label>Card Number</label>
+                        <input type="number" name="card_no" placeholder="Card number">
+                    </div>
+                    <div>
+                        <label>CVV</label>
+                        <input type="number" name="cvv" placeholder="CVV">
+                    </div>
+                </div>
+
+                <button type="submit">Generate Bill →</button>
+            </form>
+            <a href="/billing" class="back">← Back to Billing</a>
+        </div>
+    </div>
+</body>
+</html>

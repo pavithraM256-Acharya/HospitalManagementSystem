@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; min-height: 100vh; position: relative; overflow-x: hidden; }
+        .bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #533483); background-size: 400% 400%; animation: gradientShift 10s ease infinite; z-index: 0; }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .circles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: hidden; }
+        .circle { position: absolute; border-radius: 50%; animation: floatCircle ease-in-out infinite; opacity: 0.08; }
+        .circle:nth-child(1) { width: 300px; height: 300px; background: #764ba2; top: -80px; left: -80px; animation-duration: 8s; }
+        .circle:nth-child(2) { width: 200px; height: 200px; background: #667eea; top: 50%; right: -60px; animation-duration: 10s; animation-delay: 2s; }
+        .circle:nth-child(3) { width: 250px; height: 250px; background: #764ba2; bottom: -80px; left: 30%; animation-duration: 9s; animation-delay: 1s; }
+        .circle:nth-child(4) { width: 150px; height: 150px; background: #667eea; top: 20%; left: 40%; animation-duration: 7s; animation-delay: 3s; }
+        @keyframes floatCircle { 0% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-30px) scale(1.1); } 100% { transform: translateY(0px) scale(1); } }
+        .navbar { position: relative; z-index: 10; background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 16px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar h1 { color: white; font-size: 20px; font-weight: 600; }
+        .navbar a { color: rgba(255,255,255,0.8); text-decoration: none; margin-left: 20px; font-size: 14px; transition: color 0.2s; }
+        .navbar a:hover { color: white; }
+        .container { position: relative; z-index: 2; padding: 40px; }
+        .welcome { background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); padding: 30px; border-radius: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .welcome h2 { color: white; font-size: 22px; margin-bottom: 6px; }
+        .welcome p  { color: rgba(255,255,255,0.7); font-size: 14px; }
+        .welcome p strong { color: white; }
+        .hospital-badge { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 10px 20px; border-radius: 30px; font-size: 13px; font-weight: 500; box-shadow: 0 4px 15px rgba(118,75,162,0.4); }
+        .section-title { color: rgba(255,255,255,0.7); font-size: 14px; font-weight: 500; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .cards { display: flex; gap: 20px; flex-wrap: wrap; }
+        .card { background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); padding: 28px 24px; border-radius: 20px; flex: 1; min-width: 160px; text-decoration: none; color: white; text-align: center; transition: transform 0.3s, background 0.3s, box-shadow 0.3s; }
+        .card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.18); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .card .icon { font-size: 38px; margin-bottom: 14px; display: block; }
+        .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .card p  { color: rgba(255,255,255,0.6); font-size: 12px; }
+        .card.blue   { border-top: 3px solid #3498db; }
+        .card.green  { border-top: 3px solid #2ecc71; }
+        .card.orange { border-top: 3px solid #e67e22; }
+        .card.purple { border-top: 3px solid #764ba2; }
+        .card.red    { border-top: 3px solid #e74c3c; }
+        .card.teal   { border-top: 3px solid #1abc9c; }
+        .card.pink   { border-top: 3px solid #e91e8c; }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+    <div class="circles">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="navbar">
+        <h1>🏥 Hospital Management</h1>
+        <div>
+            <span style="color:rgba(255,255,255,0.8); font-size:14px;">Welcome, {{ username }}</span>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome">
+            <div>
+                <h2>Hello, {{ username }}! 👋</h2>
+                <p>You are logged in as <strong>{{ role }}</strong></p>
+            </div>
+            {% if hospital %}
+            <div class="hospital-badge">🏥 {{ hospital[1] }}</div>
+            {% endif %}
+        </div>
+
+        <p class="section-title">Quick Actions</p>
+
+        <div class="cards">
+            {% if role == 'admin' %}
+            <a href="/hospital" class="card purple">
+                <span class="icon">🏥</span>
+                <h3>Hospital Info</h3>
+                <p>View and edit hospital details</p>
+            </a>
+            <a href="/patients" class="card blue">
+                <span class="icon">🧑‍⚕️</span>
+                <h3>Patients</h3>
+                <p>View and manage all patients</p>
+            </a>
+            <a href="/add_patient" class="card green">
+                <span class="icon">➕</span>
+                <h3>Add Patient</h3>
+                <p>Register a new patient</p>
+            </a>
+            <a href="/doctors" class="card orange">
+                <span class="icon">👨‍⚕️</span>
+                <h3>Doctors</h3>
+                <p>View and manage all doctors</p>
+            </a>
+            <a href="/add_doctor" class="card teal">
+                <span class="icon">➕</span>
+                <h3>Add Doctor</h3>
+                <p>Register a new doctor</p>
+            </a>
+            <a href="/appointments" class="card red">
+                <span class="icon">📅</span>
+                <h3>Appointments</h3>
+                <p>View all appointments</p>
+            </a>
+            <a href="/billing" class="card purple">
+                <span class="icon">💰</span>
+                <h3>Billing</h3>
+                <p>View and manage billing</p>
+            </a>
+            <a href="/patient_info_view" class="card pink">
+                <span class="icon">👁️</span>
+                <h3>Patient View</h3>
+                <p>SQL View — secure patient summary</p>
+            </a>
+
+            {% elif role == 'doctor' %}
+            <a href="/appointments" class="card blue">
+                <span class="icon">📅</span>
+                <h3>My Appointments</h3>
+                <p>View appointments assigned to you</p>
+            </a>
+
+            {% elif role == 'patient' %}
+            <a href="/appointments" class="card blue">
+                <span class="icon">📅</span>
+                <h3>My Appointments</h3>
+                <p>View your booked appointments</p>
+            </a>
+            <a href="/book_appointment" class="card green">
+                <span class="icon">➕</span>
+                <h3>Book Appointment</h3>
+                <p>Schedule a new appointment</p>
+            </a>
+            <a href="/billing" class="card orange">
+                <span class="icon">💰</span>
+                <h3>My Bills</h3>
+                <p>View your billing records</p>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

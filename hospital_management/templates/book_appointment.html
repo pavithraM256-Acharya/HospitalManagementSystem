@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f0f4f8; }
+        .navbar {
+            background: #2c3e50;
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h1 { color: white; font-size: 20px; }
+        .navbar a {
+            color: #aaa;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+        .navbar a:hover { color: white; }
+        .container {
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .form-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            width: 500px;
+        }
+        .form-box h2 { color: #2c3e50; margin-bottom: 24px; }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        input:focus, select:focus { border-color: #3498db; }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background: #2980b9; }
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back:hover { color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Hospital Management</h1>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-box">
+            <h2>Book Appointment</h2>
+            <form method="POST">
+                <label>Select Doctor</label>
+                <select name="doctor_id" required>
+                    <option value="">-- Choose a Doctor --</option>
+                    {% for d in doctors %}
+                    <option value="{{ d[0] }}">{{ d[1] }} — {{ d[2] }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Appointment Date</label>
+                <input type="date" name="appt_date" required>
+
+                <label>Appointment Time</label>
+                <input type="time" name="appt_time" required>
+
+                <button type="submit">Book Appointment</button>
+            </form>
+            <a href="/appointments" class="back">← Back to Appointments</a>
+        </div>
+    </div>
+</body>
+</html>
